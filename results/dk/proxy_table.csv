@@ -1,0 +1,22 @@
+Proxy,Group,Type,Authors,Texts (%),F1,Count
+Lex: article length,public,continuous,99,31.601362862010223,0.87,yes
+Lex: cross-mentions,public,continuous,35,17.120954003407153,0.73,yes
+Wikipedia: article length,public,continuous,109,36.37137989778535,0.68,yes
+Wikipedia: cross-mentions,public,continuous,44,19.761499148211243,0.78,yes
+Literary history: lithåndb,scholarly,binary,22,8.603066439522998,0.77,yes
+Literary history: littveje,scholarly,binary,22,8.006814310051109,0.64,yes
+Literary history: litt_find,scholarly,binary,16,5.792163543441227,0.6,yes
+Literary history: littmøn,scholarly,binary,9,4.088586030664395,0.6,yes
+Literary history: littgenveje,scholarly,binary,21,8.603066439522998,0.76,yes
+Literary history: bruglitt,scholarly,binary,6,3.8330494037478706,0.65,yes
+Literary history: medtiden,scholarly,binary,16,7.495741056218058,0.77,yes
+Literary history: litt_intro,scholarly,binary,13,4.088586030664395,0.7,yes
+Literary history: trane,scholarly,binary,12,6.388415672913117,0.5,yes
+Literary history: håndb,scholarly,binary,27,10.562180579216355,0.8,yes
+Literary history: rød_dan_lithis,scholarly,binary,69,24.701873935264054,0.69,yes
+Literary history: grøn_dan_lithis,scholarly,binary,114,37.9045996592845,0.44,yes
+Literary history: rød_dan_lithis (title reg.),scholarly,binary,42,17.206132879045995,0.72,yes
+Canon list: culture authors,education,binary,6,3.1516183986371376,0.83,yes
+Canon list: educational 2025,education,binary,9,5.536626916524702,0.83,yes
+Canon list: educational 2004,education,binary,10,4.088586030664395,0.83,yes
+Canon list: DSL classics,education,binary,25,10.562180579216355,0.76,yes
