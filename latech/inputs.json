@@ -1,0 +1,39 @@
+{
+  "features": [
+    "sentence_length",
+    "word_length",
+    "mdd",
+    "mdd_sd",
+    "ndd",
+    "ndd_sd",
+    "cttr",
+    "mtld",
+    "noun_ttr",
+    "verb_ttr",
+    "unigram_entropy",
+    "bigram_entropy",
+    "nominal_verb_ratio",
+    "personal_pronoun_ratio",
+    "function_word_ratio",
+    "adjective_adverb_ratio",
+    "past_tense_ratio",
+    "present_tense_ratio",
+    "passive_ratio",
+    "that_ratio",
+    "readability",
+    "sentiment_mean",
+    "sentiment_sd",
+    "sentiment_start",
+    "sentiment_end",
+    "sentiment_end_diff",
+    "sentiment_apen"
+  ],
+  "targets": [
+    "education",
+    "scholarly",
+    "public",
+    "canon_distilled"
+  ],
+  "de": "33a53fd85c3c79ace2140ab5b2d851148e318b1797c7c81fa874c531b11ab9b1",
+  "dk": "9eff105abbf636944f11286df5fd940e60de0ca30e9ebd7200b8c62891b42b6f"
+}
