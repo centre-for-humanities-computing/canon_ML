@@ -1,2 +1,7 @@
-data/de
-data/dk
+data/*/*
+!data/*/config.py
+!data/vectors/
+!data/vectors/*
+.DS_Store
+__pycache__/
+archive/

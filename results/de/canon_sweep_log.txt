@@ -1,0 +1,50 @@
+/Users/au324704/Desktop/memo_canon_time/src/canon_sweep.py:132: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIGS / "sweep.pdf", bbox_inches="tight"); plt.show()
+/Users/au324704/Desktop/memo_canon_time/src/canon_sweep.py:169: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIGS / "importance.pdf", bbox_inches="tight"); plt.show()
+de: 5420 texts, 666 authors, 64 count items, 27 shared features
+n =  1: 351 canon authors, ROC-AUC 0.609
+n =  2: 238 canon authors, ROC-AUC 0.625
+n =  3: 180 canon authors, ROC-AUC 0.621
+n =  4: 156 canon authors, ROC-AUC 0.599
+n =  5: 134 canon authors, ROC-AUC 0.587
+n =  6: 109 canon authors, ROC-AUC 0.607
+n =  7:  85 canon authors, ROC-AUC 0.638
+n =  8:  77 canon authors, ROC-AUC 0.644
+n =  9:  66 canon authors, ROC-AUC 0.648
+n = 10:  61 canon authors, ROC-AUC 0.646
+n = 11:  56 canon authors, ROC-AUC 0.671
+n = 12:  53 canon authors, ROC-AUC 0.664
+n = 13:  50 canon authors, ROC-AUC 0.666
+n = 14:  46 canon authors, ROC-AUC 0.677
+n = 15:  43 canon authors, ROC-AUC 0.674
+n = 16:  41 canon authors, ROC-AUC 0.673
+n = 17:  40 canon authors, ROC-AUC 0.685
+n = 18:  39 canon authors, ROC-AUC 0.687
+n = 19:  38 canon authors, ROC-AUC 0.690
+n = 20:  35 canon authors, ROC-AUC 0.702
+n = 21:  35 canon authors, ROC-AUC 0.702
+n = 22:  34 canon authors, ROC-AUC 0.688
+n = 23:  33 canon authors, ROC-AUC 0.686
+n = 24:  30 canon authors, ROC-AUC 0.674
+best n = 20
+ n  canon_authors  positive_share  folds  roc_auc  roc_auc_sd    ap  ap_sd  ap_baseline    f1  f1_sd  f1_coinflip
+20             35           0.156     25    0.702       0.086 0.306  0.126        0.156 0.355   0.12        0.238
+ level                    name    mean    std     min    max
+family    sentence_length (+2)  0.1147 0.0565 -0.0322 0.2085
+family               cttr (+5)  0.0353 0.0176 -0.0054 0.0716
+family            sentiment_sd  0.0122 0.0073 -0.0039 0.0264
+family     function_word_ratio  0.0072 0.0100 -0.0203 0.0296
+family           passive_ratio  0.0029 0.0065 -0.0114 0.0216
+family              that_ratio  0.0011 0.0062 -0.0152 0.0090
+family                     ndd  0.0011 0.0043 -0.0090 0.0117
+family   past_tense_ratio (+1) -0.0000 0.0094 -0.0367 0.0089
+family         sentiment_start -0.0001 0.0007 -0.0015 0.0018
+family      sentiment_end (+1) -0.0002 0.0006 -0.0015 0.0008
+family          sentiment_mean -0.0003 0.0016 -0.0044 0.0029
+family                  mdd_sd -0.0006 0.0064 -0.0224 0.0095
+family  adjective_adverb_ratio -0.0007 0.0028 -0.0107 0.0035
+family             word_length -0.0007 0.0036 -0.0140 0.0025
+family                    mtld -0.0009 0.0015 -0.0049 0.0017
+family nominal_verb_ratio (+1) -0.0020 0.0074 -0.0207 0.0133
+family                  ndd_sd -0.0020 0.0027 -0.0079 0.0021

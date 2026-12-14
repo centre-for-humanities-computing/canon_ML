@@ -35,7 +35,7 @@ Resumable: novels already present in sentences/ are skipped. Re-run with
 --aggregate-only to rebuild novel_sentiment.parquet from the parts.
 
 Setup on the GPU machine (no DaCy needed — only reads parquet):
-    pip install torch sentence-transformers pandas pyarrow tqdm
+    pip install torch sentence-transformers pandas pyarrow tqdm antropy
 Run:
     nohup python -u src/novel_sentiment.py --pos-dir data/dk/memo_pos \
         --out-dir data/dk/sentiment --batch-size 512 > sentiment.log 2>&1 &
@@ -138,7 +138,7 @@ def score(model, unit_v, texts, batch_size, device):
 
 def aggregate(sent_dir, out_path):
     s = pd.read_parquet(sent_dir)
-    mu, sd = s["sentiment_raw"].mean(), s["sentiment_raw"].std()
+    mu, sd = s["sentiment_raw"].mean(), s["sentiment_raw"].std(ddof=0)   # np.std, as German
     s["z"] = (s["sentiment_raw"] - mu) / sd
     g = s.groupby("filename")
     agg = pd.DataFrame({
@@ -158,6 +158,22 @@ def aggregate(sent_dir, out_path):
     agg["sentiment_first10_z"] = s[s["rel_pos"] <= 0.1].groupby("filename")["z"].mean()
     agg["sentiment_last10_z"] = s[s["rel_pos"] >= 0.9].groupby("filename")["z"].mean()
     agg["sentiment_ac1"] = g["z"].apply(lambda x: x.autocorr(1) if len(x) > 2 else np.nan)
+    # German definitions (textual_metrics.py, get_sentiment_metrics) on the z-scores:
+    # mean, SD, mean of the first / last 5% of sentences, end - mean, approximate entropy
+    import antropy
+
+    def german(z):
+        z = z.to_numpy()
+        n = len(z)
+        start, end = z[:int(n * 0.05)], z[int(n * 0.95):]
+        start_avg = start.mean() if len(start) else 0
+        end_avg = end.mean() if len(end) else 0
+        return pd.Series({"sentiment_avg": z.mean(), "sentiment_std": z.std(ddof=1) if n > 1 else 0,
+                          "start_avg": start_avg, "end_avg": end_avg,
+                          "end_mean_difference": end_avg - z.mean(),
+                          "approximate_entropy": antropy.app_entropy(z)})
+
+    agg = agg.join(s.sort_values(["filename", "sent_idx"]).groupby("filename")["z"].apply(german).unstack())
     agg = agg.reset_index()
     agg.attrs["corpus_mean_raw"], agg.attrs["corpus_std_raw"] = float(mu), float(sd)
     agg.to_parquet(out_path, index=False)

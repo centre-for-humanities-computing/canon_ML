@@ -1,0 +1,32 @@
+/Users/au324704/Desktop/memo_canon_time/src/canon_sweep.py:132: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIGS / "sweep.pdf", bbox_inches="tight"); plt.show()
+/Users/au324704/Desktop/memo_canon_time/src/canon_sweep.py:169: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIGS / "importance.pdf", bbox_inches="tight"); plt.show()
+dk: 1174 texts, 455 authors, 21 count items, 27 shared features
+n =  1: 172 canon authors, ROC-AUC 0.598
+n =  2: 107 canon authors, ROC-AUC 0.599
+n =  3:  79 canon authors, ROC-AUC 0.615
+n =  4:  62 canon authors, ROC-AUC 0.579
+n =  5:  57 canon authors, ROC-AUC 0.599
+n =  6:  46 canon authors, ROC-AUC 0.615
+n =  7:  40 canon authors, ROC-AUC 0.550
+n =  8:  32 canon authors, ROC-AUC 0.646
+best n = 8
+ n  canon_authors  positive_share  folds  roc_auc  roc_auc_sd    ap  ap_sd  ap_baseline    f1  f1_sd  f1_coinflip
+ 8             32           0.118     25    0.645       0.094 0.178  0.072        0.118 0.239  0.092         0.19
+ level                    name    mean    std     min    max
+family    sentence_length (+5)  0.1437 0.0795 -0.0393 0.3559
+family           noun_ttr (+4)  0.0118 0.0239 -0.0340 0.0560
+family             word_length  0.0084 0.0175 -0.0420 0.0290
+family     function_word_ratio  0.0024 0.0054 -0.0137 0.0103
+family      sentiment_end (+1)  0.0016 0.0024 -0.0027 0.0064
+family nominal_verb_ratio (+1)  0.0005 0.0198 -0.0706 0.0185
+family   past_tense_ratio (+1) -0.0004 0.0121 -0.0269 0.0206
+family          sentiment_mean -0.0007 0.0034 -0.0088 0.0041
+family         sentiment_start -0.0009 0.0026 -0.0079 0.0024
+family            sentiment_sd -0.0020 0.0078 -0.0269 0.0108
+family           passive_ratio -0.0021 0.0106 -0.0279 0.0169
+family                    cttr -0.0026 0.0090 -0.0273 0.0078
+family                  mdd_sd -0.0031 0.0079 -0.0323 0.0093
+family                    mtld -0.0043 0.0072 -0.0218 0.0041
+family  adjective_adverb_ratio -0.0047 0.0105 -0.0490 0.0026

@@ -26,6 +26,15 @@ some sentences have "\n" as ROOT. So:
 A clean fix (collapse single "\n" to a space before tagging) belongs in the
 next DaCy run; these features should then be recomputed from that run.
 
+ALIGNMENT WITH THE GERMAN FEATURES
+Definitions follow the German extraction script (Emilie's textual_metrics.py):
+ratios over all tokens incl. punctuation; CTTR, MTLD and entropies on lemmas
+(case kept, punctuation included, bigrams across sentences); word and sentence
+length on whitespace-separated words; MDD/NDD incl. punctuation; nominal =
+NOUN + ADJ; function words ADP AUX CCONJ SCONJ DET PRON PART; that_ratio =
+share of sentences with "at" (SCONJ); passive = s-passive or blive + participle,
+over all verbs. LIX replaces the German Flesch/Wiener/ZIX.
+
 Usage:
     python src/novel_features.py --pos-dir data/dk/memo_pos --out data/dk/features/novel_features.parquet
     python src/novel_features.py --limit 5   # quick test on the first 5 novels
@@ -44,7 +53,7 @@ from tqdm import tqdm
 
 COLUMNS = [
     "article_id", "token_i", "token_text", "lemma", "is_punct", "is_space",
-    "pos", "dep", "morph", "head_i", "sent_id",
+    "pos", "dep", "morph", "head_i", "sent_id", "start_char", "end_char",
 ]
 UPOS = [
     "ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM",
@@ -113,19 +122,27 @@ def clean_tokens(df):
 
 
 def pos_derived_features(d):
-    """Same definitions as feature_pipeline.get_pos_derived_features (whitespace already removed)."""
-    d = d[~d["is_punct"] & (d["pos"] != "NUM")]
+    """Definitions as in the German extraction script (Emilie's textual_metrics.py,
+    get_pos_metrics / get_dass_ratio): denominators are ALL tokens, punctuation included
+    (whitespace already removed); nominal = NOUN + ADJ; function words incl. DET and PRON;
+    tense and passive over VERB only."""
     pos = d["pos"]
     morph = d["morph"].fillna("").astype(str)
     low = d["token_text"].str.lower()
+    lemma_low = d["lemma"].fillna("").str.lower()
 
-    nouns, verbs = d[pos == "NOUN"], d[pos == "VERB"]
+    is_verb = (pos == "VERB").to_numpy()
+    nouns, verbs = d[pos == "NOUN"], d[is_verb]
     n_adj, n_adv = (pos == "ADJ").sum(), (pos == "ADV").sum()
-    n_nominal = pos.isin(["PROPN", "ADJ", "NOUN"]).sum()
-    n_func = pos.isin(["ADP", "CCONJ", "SCONJ", "AUX", "PART"]).sum()
+    n_nominal = pos.isin(["ADJ", "NOUN"]).sum()
+    n_func = pos.isin(["ADP", "CCONJ", "SCONJ", "AUX", "PART", "DET", "PRON"]).sum()
     prs = (pos == "PRON") & morph.str.contains("PronType=Prs")
-    vm = morph[pos == "VERB"]
-    n_voice = vm.str.contains("Voice=").sum()
+    vm = morph[is_verb]
+    # passive (German: participle + "werden"). Danish: s-passive (Voice=Pass) or participle with
+    # an auxiliary "blive" (UD: the auxiliary depends on the participle)
+    blive_heads = set(d.loc[(d["dep"] == "aux") & lemma_low.eq("blive"), "head_i"])
+    periphrastic = vm.str.contains("VerbForm=Part") & verbs["token_i"].isin(blive_heads)
+    n_passive = (vm.str.contains("Voice=Pass") | periphrastic).sum()
 
     N, V = len(d), len(verbs)
     if N == 0:
@@ -138,10 +155,12 @@ def pos_derived_features(d):
         "first_person_ratio": (prs & morph.str.contains("Person=1")).sum() / N,
         "function_word_ratio": n_func / N,
         "of_ratio": ((pos == "ADP") & low.eq("af")).sum() / N,
-        "that_ratio": ((pos == "SCONJ") & low.eq("at")).sum() / N,
+        # German dass_ratio: share of sentences containing "dass"; Danish "at" as SCONJ only
+        # (infinitive "at" is PART)
+        "that_ratio": d.loc[(pos == "SCONJ") & low.eq("at"), "sent_id"].nunique() / d["sent_id"].nunique(),
         "past_tense_ratio": vm.str.contains("Tense=Past").sum() / V if V else np.nan,
         "present_tense_ratio": vm.str.contains("Tense=Pres").sum() / V if V else np.nan,
-        "passive_ratio": vm.str.contains("Voice=Pass").sum() / n_voice if n_voice else np.nan,
+        "passive_ratio": n_passive / V if V else np.nan,
         "adjective_adverb_ratio": (n_adj + n_adv) / N,
     }
 
@@ -155,40 +174,67 @@ def upos_profile(d):
 
 
 def length_features(d, long_word_chars=6):
+    # German: words = whitespace-separated strings (text.split()), so punctuation attached to a
+    # word counts towards its length and is not a word of its own. Rebuilt here from the
+    # character offsets: a new "word" starts wherever there is a gap before the token.
+    gap = d["start_char"].to_numpy()[1:] != d["end_char"].to_numpy()[:-1]
+    ws_word = np.concatenate([[0], np.cumsum(gap)])
+    ws = d.assign(w=ws_word).groupby("w").agg(chars=("token_text", lambda t: sum(map(len, t))),
+                                               sent_id=("sent_id", "first"))
+    sl_ws = ws.groupby("sent_id").size()
+
+    # LIX/RIX: standard definitions (punctuation tokens are not words)
     words = d.loc[~d["is_punct"], ["token_text", "sent_id"]]
     wl = words["token_text"].str.len()
-    sl = words.groupby("sent_id").size()
-    n_w, n_s = len(words), len(sl)
+    n_w, n_s = len(words), words["sent_id"].nunique()
     long_w = (wl > long_word_chars).sum()
     return {
         "n_words": n_w,
         "num_sents": n_s,
-        "avg_wordlen": wl.mean() if n_w else np.nan,
-        "avg_sentlen": sl.mean() if n_s else np.nan,
-        "std_sentlen": sl.std() if n_s > 1 else np.nan,
+        "avg_wordlen": ws["chars"].mean() if len(ws) else np.nan,
+        "avg_sentlen": sl_ws.mean() if len(sl_ws) else np.nan,
+        "std_sentlen": sl_ws.std() if len(sl_ws) > 1 else np.nan,
         "lix": (n_w / n_s) + 100 * long_w / n_w if n_w and n_s else np.nan,
         "rix": long_w / n_s if n_s else np.nan,
     }
 
 
-def lexical_diversity(d, chunk=1000):
-    toks = d.loc[~d["is_punct"], "token_text"].str.lower().tolist()
-    n = len(toks)
+def lemmas(d):
+    """All lemmas incl. punctuation, case kept (German: get_ttr_metrics / get_entropy)."""
+    return d["lemma"].fillna("").tolist()
+
+
+def lexical_diversity(d, chunk=1000, min_tokens_for_mtld=50):
+    lem = lemmas(d)
+    n = len(lem)
     if n == 0:
         return {"mtld": np.nan, "msttr_1000": np.nan, "cttr": np.nan}
-    # MSTTR over fixed 1000-token windows: length-independent, comparable across novels
-    windows = [toks[i:i + chunk] for i in range(0, n - chunk + 1, chunk)]
+    windows = [lem[i:i + chunk] for i in range(0, n - chunk + 1, chunk)]
     msttr = np.mean([len(set(w)) / chunk for w in windows]) if windows else np.nan
-    try:
-        mtld = ld.mtld(toks)
-    except Exception:
-        mtld = np.nan
-    return {"mtld": mtld, "msttr_1000": msttr, "cttr": len(set(toks)) / np.sqrt(2 * n)}
+    mtld = np.nan
+    if n >= min_tokens_for_mtld:
+        try:
+            mtld = ld.mtld(lem)
+        except Exception:
+            pass
+    return {"mtld": mtld, "msttr_1000": msttr, "cttr": len(set(lem)) / np.sqrt(2 * n)}
+
+
+def entropy(d):
+    """Shannon entropy of lemma unigrams / bigrams (bigrams run across sentence boundaries),
+    normalised by log(number of types), as in the German get_entropy."""
+    lem = pd.Series(lemmas(d))
+    out = {}
+    for name, units in [("unigram", lem), ("bigram", lem[:-1].to_numpy() + "\x00" + lem[1:].to_numpy())]:
+        p = pd.Series(units).value_counts(normalize=True).to_numpy()
+        out[f"{name}_entropy_normalized"] = -(p * np.log(p)).sum() / np.log(len(p)) if len(p) > 1 else 0.0
+    return out
 
 
 def dependency_distances(d):
-    """MDD / NDD per sentence on whitespace-free positions; broken arcs/sentences excluded."""
-    x = d[~d["is_punct"]]
+    """MDD / NDD per sentence on whitespace-free positions; broken arcs/sentences excluded.
+    Punctuation included and SD with ddof=0, as in the German calculate_dependency_distances."""
+    x = d
     arcs = x[(x["dep"] != "ROOT") & x["head_pos"].notna()]
     dd = (arcs["pos_i"] - arcs["head_pos"]).abs()
     mdd_sent = dd.groupby(arcs["sent_id"]).mean()
@@ -204,8 +250,8 @@ def dependency_distances(d):
     ok = m > 0
     ndd = np.abs(np.log(m[ok] / np.sqrt(prod[ok])))
     return {
-        "avg_mdd": mdd_sent.mean(), "std_mdd": mdd_sent.std(),
-        "avg_ndd": ndd.mean(), "std_ndd": ndd.std(),
+        "avg_mdd": mdd_sent.mean(), "std_mdd": mdd_sent.std(ddof=0),
+        "avg_ndd": ndd.mean(), "std_ndd": ndd.std(ddof=0),
     }
 
 
@@ -228,7 +274,7 @@ def process_novel(item):
     d, diag = clean_tokens(df)
     row = {"filename": aid, **diag}
     for f in (pos_derived_features, upos_profile, length_features,
-              lexical_diversity, dependency_distances, compression_ratio):
+              lexical_diversity, entropy, dependency_distances, compression_ratio):
         row.update(f(d))
     return row
 

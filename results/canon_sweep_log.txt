@@ -1,0 +1,70 @@
+=== dk
+dk: 1153 texts, 455 authors, 21 count items, 19 shared features
+n =  1: 172 canon authors, ROC-AUC 0.592
+n =  2: 107 canon authors, ROC-AUC 0.579
+n =  3:  79 canon authors, ROC-AUC 0.600
+n =  4:  62 canon authors, ROC-AUC 0.597
+n =  5:  57 canon authors, ROC-AUC 0.598
+n =  6:  46 canon authors, ROC-AUC 0.618
+n =  7:  40 canon authors, ROC-AUC 0.560
+n =  8:  32 canon authors, ROC-AUC 0.605
+best n = 6
+ n  canon_authors  positive_share  folds  roc_auc  roc_auc_sd    ap  ap_sd  ap_baseline    f1  f1_sd  f1_coinflip
+ 6             46           0.184     25     0.62       0.121 0.281  0.088        0.184 0.351  0.095        0.269
+ level                    name    mean    std     min    max
+family           noun_ttr (+1)  0.0379 0.0289 -0.0388 0.1017
+family    sentence_length (+3)  0.0347 0.0434 -0.0998 0.1177
+family   past_tense_ratio (+1)  0.0247 0.0200 -0.0293 0.0719
+family                    cttr  0.0050 0.0141 -0.0288 0.0219
+family              that_ratio  0.0036 0.0085 -0.0105 0.0162
+family                  ndd_sd  0.0021 0.0087 -0.0210 0.0151
+family     function_word_ratio -0.0009 0.0054 -0.0193 0.0071
+family           passive_ratio -0.0012 0.0025 -0.0102 0.0016
+family                  mdd_sd -0.0018 0.0055 -0.0171 0.0035
+family  adjective_adverb_ratio -0.0029 0.0105 -0.0487 0.0057
+family        word_length (+1) -0.0038 0.0138 -0.0408 0.0157
+family nominal_verb_ratio (+1) -0.0068 0.0232 -0.0747 0.0236
+=== de
+de: 5420 texts, 666 authors, 64 count items, 19 shared features
+n =  1: 351 canon authors, ROC-AUC 0.598
+n =  2: 238 canon authors, ROC-AUC 0.608
+n =  3: 180 canon authors, ROC-AUC 0.609
+n =  4: 156 canon authors, ROC-AUC 0.587
+n =  5: 134 canon authors, ROC-AUC 0.580
+n =  6: 109 canon authors, ROC-AUC 0.599
+n =  7:  85 canon authors, ROC-AUC 0.628
+n =  8:  77 canon authors, ROC-AUC 0.634
+n =  9:  66 canon authors, ROC-AUC 0.644
+n = 10:  61 canon authors, ROC-AUC 0.637
+n = 11:  56 canon authors, ROC-AUC 0.667
+n = 12:  53 canon authors, ROC-AUC 0.666
+n = 13:  50 canon authors, ROC-AUC 0.666
+n = 14:  46 canon authors, ROC-AUC 0.678
+n = 15:  43 canon authors, ROC-AUC 0.675
+n = 16:  41 canon authors, ROC-AUC 0.674
+n = 17:  40 canon authors, ROC-AUC 0.689
+n = 18:  39 canon authors, ROC-AUC 0.690
+n = 19:  38 canon authors, ROC-AUC 0.676
+n = 20:  35 canon authors, ROC-AUC 0.687
+n = 21:  35 canon authors, ROC-AUC 0.687
+n = 22:  34 canon authors, ROC-AUC 0.677
+n = 23:  33 canon authors, ROC-AUC 0.669
+n = 24:  30 canon authors, ROC-AUC 0.656
+best n = 18
+ n  canon_authors  positive_share  folds  roc_auc  roc_auc_sd    ap  ap_sd  ap_baseline   f1  f1_sd  f1_coinflip
+18             39           0.187     25     0.69       0.069 0.314  0.108        0.187 0.38  0.093        0.273
+ level                    name    mean    std     min    max
+family    sentence_length (+2)  0.0892 0.0343  0.0188 0.1591
+family                     ndd  0.0178 0.0130 -0.0104 0.0401
+family           noun_ttr (+1)  0.0149 0.0169 -0.0310 0.0391
+family     function_word_ratio  0.0133 0.0140 -0.0385 0.0353
+family   past_tense_ratio (+1)  0.0073 0.0103 -0.0347 0.0168
+family              that_ratio  0.0020 0.0057 -0.0134 0.0106
+family                  ndd_sd  0.0009 0.0047 -0.0095 0.0092
+family                    mtld -0.0007 0.0034 -0.0094 0.0067
+family           passive_ratio -0.0009 0.0042 -0.0155 0.0057
+family                  mdd_sd -0.0015 0.0023 -0.0058 0.0042
+family  adjective_adverb_ratio -0.0023 0.0034 -0.0126 0.0008
+family             word_length -0.0023 0.0036 -0.0097 0.0044
+family nominal_verb_ratio (+1) -0.0037 0.0084 -0.0276 0.0062
+family                    cttr -0.0070 0.0089 -0.0236 0.0055

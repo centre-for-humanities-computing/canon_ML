@@ -1,0 +1,28 @@
+family,feature
+sentence_length (+5),sentence_length
+sentence_length (+5),mdd
+sentence_length (+5),ndd
+sentence_length (+5),ndd_sd
+sentence_length (+5),that_ratio
+sentence_length (+5),readability
+word_length,word_length
+mdd_sd,mdd_sd
+cttr,cttr
+mtld,mtld
+noun_ttr (+4),noun_ttr
+noun_ttr (+4),verb_ttr
+noun_ttr (+4),unigram_entropy
+noun_ttr (+4),bigram_entropy
+noun_ttr (+4),sentiment_apen
+nominal_verb_ratio (+1),nominal_verb_ratio
+nominal_verb_ratio (+1),personal_pronoun_ratio
+function_word_ratio,function_word_ratio
+adjective_adverb_ratio,adjective_adverb_ratio
+past_tense_ratio (+1),past_tense_ratio
+past_tense_ratio (+1),present_tense_ratio
+passive_ratio,passive_ratio
+sentiment_mean,sentiment_mean
+sentiment_sd,sentiment_sd
+sentiment_start,sentiment_start
+sentiment_end (+1),sentiment_end
+sentiment_end (+1),sentiment_end_diff

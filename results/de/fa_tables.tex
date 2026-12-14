@@ -1,0 +1,33 @@
+\begin{table}
+\caption{Near-duplicate binary proxies merged before the factor analysis (author level, every pairwise $\phi > 0.95$). Cochran's $Q$ tests whether the lists flag the same share of authors.}
+\label{tab:merged_proxies_de}
+\begin{tabular}{llrrrrr}
+\toprule
+merged & authors_flagged & min_phi & max_phi & pct_authors_agree & cochran_Q & p \\
+\midrule
+Reading list: FU Berlin n.d.; Reading list: München n.d.; Reading list: Würzburg 2003/04 & 35 / 34 / 34 & 0.954000 & 0.985000 & 99.550000 & 0.667000 & 0.717000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}
+\caption{Factor-count sweep (DE; ML, promax; 65 proxies, $n = 666$ authors). KMO = 0.93. Heywood cases: uniquenesses $\leq 0$; weak factors: fewer than three loadings $|\lambda| > 0.4$.}
+\label{tab:factor_sweep_de}
+\begin{tabular}{rrrrrrl}
+\toprule
+$k$ & Cum. var. & $\Delta$ var. & Heywood cases & Min. uniqueness & Weak factors & Proper \\
+\midrule
+1 & 0.458000 & -- & 0 & 0.153000 & 0 & yes \\
+2 & 0.493000 & 0.035000 & 0 & 0.116000 & 0 & yes \\
+3 & 0.456000 & -0.036000 & 0 & 0.180000 & 0 & yes \\
+4 & 0.499000 & 0.043000 & 1 & -0.010000 & 0 & no \\
+5 & 0.552000 & 0.053000 & 2 & -0.047000 & 1 & no \\
+6 & 0.535000 & -0.017000 & 1 & -0.032000 & 2 & no \\
+7 & 0.560000 & 0.025000 & 2 & -0.088000 & 3 & no \\
+8 & 0.600000 & 0.040000 & 4 & -0.160000 & 4 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+

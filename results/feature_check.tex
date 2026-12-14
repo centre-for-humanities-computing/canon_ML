@@ -1,0 +1,37 @@
+\begin{table}
+\caption{Textual features in the German (DE) and Danish (DK) corpora: column per corpus and median value (readability: Flesch for DE, LIX for DK, so medians are not comparable).}
+\label{tab:feature_check}
+\begin{tabular}{lllrr}
+\toprule
+feature & de_column & dk_column & de_median & dk_median \\
+\midrule
+sentence_length & average_sentence_length & avg_sentlen & 19.128 & 18.679 \\
+word_length & average_word_length & avg_wordlen & 5.251 & 4.557 \\
+mdd & avg_mdd & avg_mdd & 3.250 & 3.196 \\
+mdd_sd & std_mdd & std_mdd & 1.045 & 0.915 \\
+ndd & avg_ndd & avg_ndd & 0.957 & 1.004 \\
+ndd_sd & std_ndd & std_ndd & 0.476 & 0.477 \\
+cttr & CTTR & cttr & 15.959 & 17.328 \\
+mtld & MTLD & mtld & 38.204 & 67.670 \\
+noun_ttr & noun_ttr & noun_ttr & 0.401 & 0.304 \\
+verb_ttr & verb_ttr & verb_ttr & 0.339 & 0.178 \\
+unigram_entropy & unigram_entropy_normalized & unigram_entropy_normalized & 0.686 & 0.691 \\
+bigram_entropy & bigram_entropy_normalized & bigram_entropy_normalized & 0.916 & 0.916 \\
+nominal_verb_ratio & nominal_verb_ratio & nominal_verb_ratio & 0.651 & 0.602 \\
+personal_pronoun_ratio & personal_pronoun_ratio & personal_pronoun_ratio & 0.077 & 0.091 \\
+function_word_ratio & function_word_ratio & function_word_ratio & 0.407 & 0.377 \\
+adjective_adverb_ratio & adjective_adverb_ratio & adjective_adverb_ratio & 0.145 & 0.158 \\
+past_tense_ratio & past_tense_ratio & past_tense_ratio & 0.429 & 0.570 \\
+present_tense_ratio & present_tense_ratio & present_tense_ratio & 0.193 & 0.180 \\
+passive_ratio & active_passive_ratio & passive_ratio & 0.017 & 0.024 \\
+that_ratio & dass_ratio & that_ratio & 0.097 & 0.139 \\
+readability & flesch_reading_ease & lix & 63.696 & 36.649 \\
+sentiment_mean & sentiment_avg & sentiment_avg & -0.014 & 0.015 \\
+sentiment_sd & sentiment_std & sentiment_std & 0.975 & 0.981 \\
+sentiment_start & start_avg & start_avg & 0.084 & 0.053 \\
+sentiment_end & end_avg & end_avg & 0.024 & 0.048 \\
+sentiment_end_diff & end_mean_difference & end_mean_difference & 0.027 & 0.029 \\
+sentiment_apen & approximate_entropy & approximate_entropy & 1.654 & 1.944 \\
+\bottomrule
+\end{tabular}
+\end{table}

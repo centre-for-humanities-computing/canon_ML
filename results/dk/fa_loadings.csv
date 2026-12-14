@@ -1,0 +1,20 @@
+,F1,uniqueness,label
+wordcount_main_text_lex_auth,0.873,0.238,Lex: article length
+lex_author_mentioned_in_other_authorpage,0.731,0.465,Lex: cross-mentions
+wordcount_wikipedia_da_auth,0.677,0.541,Wikipedia: article length
+wikipedia_da_author_mentioned_in_other_authorpage,0.778,0.395,Wikipedia: cross-mentions
+auth_mention_lithåndb_nameregistry,0.773,0.402,Literary history: lithåndb
+auth_mention_littveje_nameregistry,0.639,0.592,Literary history: littveje
+auth_mention_litt_find_nameregistry,0.597,0.644,Literary history: litt_find
+auth_mention_littmøn_nameregistry,0.601,0.639,Literary history: littmøn
+auth_mention_littgenveje_nameregistry,0.759,0.423,Literary history: littgenveje
+auth_mention_bruglitt_nameregistry,0.651,0.577,Literary history: bruglitt
+auth_mention_medtiden_nameregistry,0.767,0.412,Literary history: medtiden
+auth_mention_litt_intro_nameregistry,0.701,0.509,Literary history: litt_intro
+auth_mention_trane_nameregistry,0.503,0.747,Literary history: trane
+auth_mention_håndb_nameregistry,0.799,0.361,Literary history: håndb
+auth_mention_rød_dan_lithis_nameregistry,0.689,0.525,Literary history: rød_dan_lithis
+auth_mention_grøn_dan_lithis_nameregistry,0.443,0.803,Literary history: grøn_dan_lithis
+auth_mention_rød_dan_lithis_titleregistry,0.715,0.489,Literary history: rød_dan_lithis (title reg.)
+author_mention_dsl_classic,0.764,0.416,Canon list: DSL classics
+canon_list_any,0.831,0.309,Canon list: any national canon list

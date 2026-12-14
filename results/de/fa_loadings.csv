@@ -1,0 +1,66 @@
+,F1,F2,uniqueness,label
+wikipedia_word_count_wikipedia_de,0.325,0.454,0.688,Wikipedia: word count
+wikipedia_cross_mentions_de,0.217,0.669,0.505,Wikipedia: cross mentions
+auth_mention_LA Aachen 2018_readinglist,0.936,-0.086,0.116,Reading list: LA Aachen 2018
+auth_mention_Aachen 2017/18_readinglist,0.761,0.131,0.404,Reading list: Aachen 2017/18
+auth_mention_Augsburg 2020_readinglist,0.798,-0.021,0.362,Reading list: Augsburg 2020
+auth_mention_FU Berlin o.J._readinglist + auth_mention_München o.J._readinglist + auth_mention_Würzburg 2003/04_readinglist,0.774,0.168,0.373,Reading list: FU Berlin n.d. (+2 merged)
+auth_mention_Bochum o.J._readinglist,0.777,-0.004,0.397,Reading list: Bochum n.d.
+auth_mention_Braunschweig o.J._readinglist,0.79,0.095,0.366,Reading list: Braunschweig n.d.
+auth_mention_Dortmund o.J._readinglist,0.773,0.063,0.398,Reading list: Dortmund n.d.
+auth_mention_Mannheim o.J._readinglist,0.873,0.003,0.238,Reading list: Mannheim n.d.
+auth_mention_Eichstätt-Ingolstadt 2007_readinglist,0.879,-0.051,0.224,Reading list: Eichstätt-Ingolstadt 2007
+auth_mention_Frankfurt a.M. o.J._readinglist,0.831,0.002,0.31,Reading list: Frankfurt a.M. n.d.
+auth_mention_Gießen o.J._readinglist,0.879,0.005,0.228,Reading list: Gießen n.d.
+auth_mention_Göttingen o.J._readinglist,0.801,-0.066,0.355,Reading list: Göttingen n.d.
+auth_mention_Graz 2021_readinglist,0.837,-0.171,0.271,Reading list: Graz 2021
+auth_mention_Heidelberg 2017_readinglist,0.784,0.085,0.378,Reading list: Heidelberg 2017
+auth_mention_Hildesheim o.J._readinglist,0.677,0.216,0.495,Reading list: Hildesheim n.d.
+auth_mention_Innsbruck o.J._readinglist,0.776,-0.179,0.365,Reading list: Innsbruck n.d.
+auth_mention_Innsbruck 2023_readinglist,0.813,-0.054,0.337,Reading list: Innsbruck 2023
+auth_mention_Jena 2018_readinglist,0.812,0.057,0.337,Reading list: Jena 2018
+auth_mention_Karlsruhe o.J._readinglist,0.872,0.06,0.235,Reading list: Karlsruhe n.d.
+auth_mention_Koblenz o.J._readinglist,0.823,-0.025,0.322,Reading list: Koblenz n.d.
+auth_mention_Köln o.J._readinglist,0.709,-0.101,0.488,Reading list: Köln n.d.
+auth_mention_Lausanne o.J._readinglist,0.595,0.266,0.575,Reading list: Lausanne n.d.
+auth_mention_Leipzig o.J._readinglist,0.87,0.004,0.243,Reading list: Leipzig n.d.
+auth_mention_Lüneburg o.J._readinglist,0.796,-0.095,0.357,Reading list: Lüneburg n.d.
+auth_mention_Luxemburg o.J._readinglist,0.677,0.063,0.538,Reading list: Luxemburg n.d.
+auth_mention_Magdeburg 2020_readinglist,0.844,-0.008,0.288,Reading list: Magdeburg 2020
+auth_mention_Oldenburg 2020_readinglist,0.683,0.008,0.533,Reading list: Oldenburg 2020
+auth_mention_Osnabrück o.J._readinglist,0.663,0.015,0.56,Reading list: Osnabrück n.d.
+auth_mention_Passau o.J._readinglist,0.833,-0.145,0.285,Reading list: Passau n.d.
+auth_mention_Potsdam 2022_readinglist,0.638,0.032,0.591,Reading list: Potsdam 2022
+auth_mention_Saarland 2007_readinglist,0.929,-0.045,0.134,Reading list: Saarland 2007
+auth_mention_Salzburg o.J._readinglist,0.74,0.03,0.451,Reading list: Salzburg n.d.
+auth_mention_Stuttgart o.J._readinglist,0.582,-0.079,0.655,Reading list: Stuttgart n.d.
+auth_mention_Stuttgart 2022_readinglist,0.81,-0.014,0.344,Reading list: Stuttgart 2022
+auth_mention_Trier o.J._readinglist,0.534,0.315,0.616,Reading list: Trier n.d.
+auth_mention_Tübingen o.J._readinglist,0.885,0.001,0.217,Reading list: Tübingen n.d.
+auth_mention_Wien o.J._readinglist,0.794,0.08,0.364,Reading list: Wien n.d.
+auth_mention_Wuppertal 2015_readinglist,0.689,0.265,0.455,Reading list: Wuppertal 2015
+auth_mention_Würzburg 2019_readinglist,0.851,0.108,0.264,Reading list: Würzburg 2019
+auth_mention_Zürich 2013_readinglist,0.851,-0.112,0.264,Reading list: Zürich 2013
+auth_mention_willems2014_nameregistry,0.24,0.577,0.609,Literary history: Willems 2014
+auth_mention_kremer_kilcher2015_nameregistry,0.071,0.592,0.644,Literary history: Kremer and Kilcher 2015
+auth_mention_gnüg_möhrmann1999_nameregistry,0.067,0.468,0.777,Literary history: Gnüg and Möhrmann 1999
+auth_mention_eke2005_nameregistry,0.055,0.454,0.791,Literary history: Eke 2005
+auth_mention_schmitz-emans2009_nameregistry,0.1,0.259,0.923,Literary history: Schmitz-Emans 2009
+auth_mention_willems2012a_nameregistry,-0.104,0.659,0.554,Literary history: Willems 2012a
+auth_mention_beutin_et_al2001_nameregistry,0.083,0.502,0.741,Literary history: Beutin et al. 2001
+auth_mention_willems2015_nameregistry,0.256,0.445,0.737,Literary history: Willems 2015
+auth_mention_bunzel2011_nameregistry,0.021,0.352,0.875,Literary history: Bunzel 2011
+auth_mention_fähnders2010_nameregistry,0.072,0.263,0.926,Literary history: Fähnders 2010
+auth_mention_rusterholz2007_nameregistry,0.261,0.381,0.787,Literary history: Rusterholz 2007
+auth_mention_alt2011_nameregistry,-0.04,0.585,0.656,Literary history: Alt 2011
+auth_mention_irsigler_orth2015_nameregistry,0.237,0.292,0.859,Literary history: Irsigler and Orth 2015
+auth_mention_willems2012b_nameregistry,-0.126,0.739,0.438,Literary history: Willems 2012b
+auth_mention_willems2012c_nameregistry,0.098,0.653,0.564,Literary history: Willems 2012c
+auth_mention_buschmeier_kauffmann2010_nameregistry,-0.037,0.619,0.615,Literary history: Buschmeier and Kauffmann 2010
+auth_mention_stoeckmann2011_nameregistry,-0.003,0.443,0.804,Literary history: Stoeckmann 2011
+auth_mention_nusser1991_nameregistry,-0.029,0.243,0.94,Literary history: Nusser 1991
+auth_mention_niefanger2012_nameregistry,-0.121,0.586,0.642,Literary history: Niefanger 2012
+auth_mention_dörr2007_nameregistry,-0.109,0.542,0.694,Literary history: Dörr 2007
+auth_mention_baasner2006_nameregistry,-0.134,0.204,0.94,Literary history: Baasner 2006
+auth_reclam_current,0.582,0.15,0.638,Reclam: current
+auth_reclam_marquardt,0.232,0.208,0.903,Reclam: marquardt
