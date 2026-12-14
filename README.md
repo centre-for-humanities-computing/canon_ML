@@ -23,6 +23,11 @@ same function-word set, nominal = NOUN + ADJ, *at* ratio per sentence, sentiment
 (5% start/end windows, approximate entropy). Run `src/feature_check.py` before `src/canon_sweep.py`:
 the sweep uses the features it finds in both corpora.
 
+`src/export_corpus.py` writes `results/<corpus>/corpus_<corpus>.csv`: one row per text with
+metadata, the canon proxies as counted (0/1; they sum to `n_proxies`), the canon targets and the
+27 shared features (same names in both files; `readability` = difficulty in both). Use these for
+any further analysis.
+
 Earlier per-proxy DK models and the original per-corpus FA scripts are in `archive/`.
 
 ```

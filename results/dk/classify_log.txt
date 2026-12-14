@@ -1,0 +1,18 @@
+/Users/au324704/Desktop/memo_canon_time/src/classify.py:111: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  fig.tight_layout(); fig.savefig(FIGS / "classify_importance.pdf", bbox_inches="tight"); plt.show()
+dk: 1174 texts, 455 authors, 27 shared features
+  education                26 authors, 10.6% of texts  (4 items, >= 1)
+  scholarly                51 authors, 19.5% of texts  (13 items, >= 3)
+  public                   48 authors, 21.1% of texts  (4 items, >= 3)
+  distilled (n ≥ 8)        32 authors, 11.8% of texts  (canon count)
+
+author-level phi between targets:
+                   education  scholarly  public  distilled (n ≥ 8)
+education               1.00       0.69    0.59               0.75
+scholarly               0.69       1.00    0.72               0.77
+public                  0.59       0.72    1.00               0.69
+distilled (n ≥ 8)       0.75       0.77    0.69               1.00
+education              ROC-AUC 0.581 ± 0.116, AP 0.154 (baseline 0.106)
+scholarly              ROC-AUC 0.623 ± 0.093, AP 0.309 (baseline 0.195)
+public                 ROC-AUC 0.552 ± 0.075, AP 0.268 (baseline 0.211)
+distilled (n ≥ 8)      ROC-AUC 0.645 ± 0.094, AP 0.178 (baseline 0.118)

@@ -1,0 +1,14 @@
+\begin{table}
+\caption{DK: random forest per canon target (5x5-fold CV grouped by author; mean (SD) over folds).}
+\label{tab:classify_dk}
+\begin{tabular}{lrrlll}
+\toprule
+target & Canon authors & Texts (%) & ROC-AUC & AP (baseline) & F1 \\
+\midrule
+education & 26 & 10.600000 & 0.58 (0.12) & 0.15 (0.11) & 0.16 (0.08) \\
+scholarly & 51 & 19.500000 & 0.62 (0.09) & 0.31 (0.20) & 0.33 (0.10) \\
+public & 48 & 21.100000 & 0.55 (0.08) & 0.27 (0.21) & 0.29 (0.08) \\
+distilled (n ≥ 8) & 32 & 11.800000 & 0.65 (0.09) & 0.18 (0.12) & 0.24 (0.09) \\
+\bottomrule
+\end{tabular}
+\end{table}
